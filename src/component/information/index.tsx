@@ -1,170 +1,80 @@
+import { useState } from "react"
 import { BRIDE_INFO, GROOM_INFO } from "../../const"
-import { STATIC_ONLY } from "../../env"
-import { Button } from "../button"
 import { LazyDiv } from "../lazyDiv"
-import { useModal } from "../modal"
+import { SectionTitle } from "../sectionTitle"
+import { DoveMark } from "../ornament"
 import { AttendanceInfo } from "./attendance"
 
-export const Information1 = () => {
-  return (
-    <>
-      <h2 className="english">Information</h2>
-      <div className="info-card">
-        <div className="label">식사 안내</div>
-        <div className="content">
-          식사 안내는 추후 공지드리겠습니다.
-        </div>
-      </div>
-    </>
-  )
+const copy = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text)
+    alert(text + "\n복사되었습니다.")
+  } catch {
+    alert("복사에 실패했습니다.")
+  }
 }
 
-export const Information2 = () => {
-  const { openModal, closeModal } = useModal()
-
+const AccountAccordion = ({
+  label,
+  list,
+}: {
+  label: string
+  list: typeof GROOM_INFO
+}) => {
+  const [open, setOpen] = useState(false)
+  const accounts = list.filter(({ account }) => !!account)
   return (
-    <>
-      <div className="info-card">
-        <div className="label">마음 전하기</div>
-        <div className="content">
-          참석이 어려워 직접 축하해주지 못하는
-          <br />
-          분들을 위해 계좌번호를 기재하였습니다.
-          <br />
-          넓은 마음으로 양해 부탁드립니다.
+    <div className={"accordion" + (open ? " open" : "")}>
+      <button
+        className="accordion-head"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {label}
+        <span className="chevron" aria-hidden="true" />
+      </button>
+      <div className="accordion-body">
+        <div>
+          {accounts.map(({ relation, name, account }) => (
+            <div className="account-row" key={relation + name}>
+              <div className="who">
+                <span className="relation">{relation}</span> {name}
+                <div className="number">{account}</div>
+              </div>
+              <button className="copy" onClick={() => copy(account)}>
+                복사
+              </button>
+            </div>
+          ))}
         </div>
-
-        <div className="break" />
-
-        <Button
-          style={{ width: "100%" }}
-          onClick={() => {
-            openModal({
-              className: "donation-modal",
-              closeOnClickBackground: true,
-              header: <div className="title">신랑측 계좌번호</div>,
-              content: (
-                <>
-                  {GROOM_INFO.filter(({ account }) => !!account).map(
-                    ({ relation, name, account }) => (
-                      <div className="account-info" key={relation}>
-                        <div>
-                          <div className="name">
-                            <span className="relation">{relation}</span> {name}
-                          </div>
-                          <div>{account}</div>
-                        </div>
-                        <Button
-                          className="copy-button"
-                          onClick={async () => {
-                            if (account) {
-                              try {
-                                navigator.clipboard.writeText(account)
-                                alert(account + "\n복사되었습니다.")
-                              } catch {
-                                alert("복사에 실패했습니다.")
-                              }
-                            }
-                          }}
-                        >
-                          복사하기
-                        </Button>
-                      </div>
-                    ),
-                  )}
-                </>
-              ),
-              footer: (
-                <Button
-                  buttonStyle="style2"
-                  className="bg-light-grey-color text-dark-color"
-                  onClick={closeModal}
-                >
-                  닫기
-                </Button>
-              ),
-            })
-          }}
-        >
-          신랑측 계좌번호 보기
-        </Button>
-        <div className="break" />
-        <Button
-          style={{ width: "100%" }}
-          onClick={() => {
-            openModal({
-              className: "donation-modal",
-              closeOnClickBackground: true,
-              header: <div className="title">신부측 계좌번호</div>,
-              content: (
-                <>
-                  {BRIDE_INFO.filter(({ account }) => !!account).map(
-                    ({ relation, name, account }) => (
-                      <div className="account-info" key={relation}>
-                        <div>
-                          <div className="name">
-                            <span className="relation">{relation}</span> {name}
-                          </div>
-                          <div>{account}</div>
-                        </div>
-                        <Button
-                          className="copy-button"
-                          onClick={async () => {
-                            if (account) {
-                              try {
-                                navigator.clipboard.writeText(account)
-                                alert(account + "\n복사되었습니다.")
-                              } catch {
-                                alert("복사에 실패했습니다.")
-                              }
-                            }
-                          }}
-                        >
-                          복사하기
-                        </Button>
-                      </div>
-                    ),
-                  )}
-                </>
-              ),
-              footer: (
-                <Button
-                  buttonStyle="style2"
-                  className="bg-light-grey-color text-dark-color"
-                  onClick={closeModal}
-                >
-                  닫기
-                </Button>
-              ),
-            })
-          }}
-        >
-          신부측 계좌번호 보기
-        </Button>
       </div>
-    </>
+    </div>
   )
 }
 
 export const Information = () => {
-  if (STATIC_ONLY) {
-    return (
-      <>
-        <LazyDiv className="card information">
-          <Information1 />
-        </LazyDiv>
-        <LazyDiv className="card information">
-          <Information2 />
-        </LazyDiv>
-      </>
-    )
-  }
-
   return (
-    <LazyDiv className="card information">
-      <Information1 />
-      <Information2 />
+    <>
+      <LazyDiv className="section information notice">
+        <DoveMark />
+        <div className="notice-title">식사 안내</div>
+        <div className="notice-body">식사 안내는 추후 공지드리겠습니다.</div>
+      </LazyDiv>
+
       <AttendanceInfo />
-    </LazyDiv>
+
+      <LazyDiv className="section information account">
+        <SectionTitle eyebrow="Account" title="마음 전하실 곳" />
+        <p className="message">
+          참석이 어려워 직접 축하를 전하지 못하는
+          <br />
+          분들을 위해 계좌번호를 기재하였습니다.
+          <br />
+          넓은 마음으로 양해 부탁드립니다.
+        </p>
+        <AccountAccordion label="신랑측" list={GROOM_INFO} />
+        <AccountAccordion label="신부측" list={BRIDE_INFO} />
+      </LazyDiv>
+    </>
   )
 }

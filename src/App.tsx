@@ -7,7 +7,6 @@ import { Calendar } from "./component/calendar"
 import { Gallery } from "./component/gallery"
 import { Information } from "./component/information"
 import { GuestBook } from "./component/guestbook"
-import { LazyDiv } from "./component/lazyDiv"
 import { ShareButton } from "./component/shareButton"
 import { STATIC_ONLY } from "./env"
 
@@ -15,37 +14,30 @@ function App() {
   return (
     <div className="background">
       <BGEffect />
-      <div className="card-view">
-        <LazyDiv className="card-group">
-          {/* 표지 */}
-          <Cover />
+      <main className="paper">
+        {/* 표지: 리본 아치 + 하트 사진 */}
+        <Cover />
 
-          {/* 모시는 글 */}
-          <Invitation />
-        </LazyDiv>
+        {/* 모시는 글 + 혼주/연락하기 */}
+        <Invitation />
 
-        <LazyDiv className="card-group">
-          {/* 결혼식 날짜 (달력) */}
-          <Calendar />
+        {/* Our Day: 달력 + D-day */}
+        <Calendar />
 
-          {/* 겔러리 */}
-          <Gallery />
-        </LazyDiv>
+        {/* Gallery */}
+        <Gallery />
 
-        <LazyDiv className="card-group">
-          {/* 오시는길 */}
-          <Location />
-        </LazyDiv>
+        {/* 오시는 길 */}
+        <Location />
 
-        <LazyDiv className="card-group">
-          {/* 마음 전하기 */}
-          <Information />
-          {/* 방명록 */}
-          {!STATIC_ONLY && <GuestBook />}
-        </LazyDiv>
+        {/* 식사 안내 · 참석 정보 · 마음 전하실 곳 */}
+        <Information />
+
+        {/* 방명록 */}
+        {!STATIC_ONLY && <GuestBook />}
 
         <ShareButton />
-      </div>
+      </main>
     </div>
   )
 }

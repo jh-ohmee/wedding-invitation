@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "../button"
 import { dayjs } from "../../const"
 import { LazyDiv } from "../lazyDiv"
+import { SectionTitle } from "../sectionTitle"
 import { useModal } from "../modal"
 import offlineGuestBook from "./offlineGuestBook.json"
 import { SERVER_URL } from "../../env"
@@ -58,8 +59,8 @@ export const GuestBook = () => {
   }, [])
 
   return (
-    <LazyDiv className="card guestbook">
-      <h2 className="english">Guest Book</h2>
+    <LazyDiv className="section guestbook">
+      <SectionTitle eyebrow="Guest Book" title="방명록" />
 
       <div className="break" />
 

@@ -1,134 +1,87 @@
 import { useEffect, useMemo, useState } from "react"
 import {
   BRIDE_FIRSTNAME,
+  dayjs,
   GROOM_FIRSTNAME,
   HOLIDAYS,
   WEDDING_DATE,
   WEDDING_DATE_FORMAT,
 } from "../../const"
 import { LazyDiv } from "../lazyDiv"
+import { SectionTitle } from "../sectionTitle"
 
 const firstDayOfWeek = WEDDING_DATE.startOf("month").day()
 const daysInMonth = WEDDING_DATE.daysInMonth()
+const WEEK = ["S", "M", "T", "W", "T", "F", "S"]
 
 export const Calendar = () => {
-  const [tsDiff, setTsDiff] = useState(WEDDING_DATE.diff())
-
-  const dayDiff = useMemo(() => {
-    const dayOffset = WEDDING_DATE.diff(WEDDING_DATE.startOf("day"))
-    return Math.ceil((tsDiff - dayOffset) / 1000 / 60 / 60 / 24)
-  }, [tsDiff])
+  const [now, setNow] = useState(Date.now())
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const diff = WEDDING_DATE.diff()
-
-      setTsDiff(diff)
-    }, 1000)
-
+    const interval = setInterval(() => setNow(Date.now()), 60_000)
     return () => clearInterval(interval)
-  })
+  }, [])
 
-  const diffs = useMemo(() => {
-    const tsDiff_ = Math.abs(tsDiff)
-    const seconds = Math.floor((tsDiff_ % 60000) / 1000)
-    const minutes = Math.floor((tsDiff_ % 3600000) / 60000)
-    const hours = Math.floor((tsDiff_ % 86400000) / 3600000)
-    const days = Math.floor(tsDiff_ / 86400000)
-    const isAfter = tsDiff < 0
-
-    return { days, hours, minutes, seconds, isAfter }
-  }, [tsDiff])
+  // whole calendar days between today and the wedding day (KST)
+  const dayDiff = useMemo(() => {
+    const today = dayjs(now).tz("Asia/Seoul").startOf("day")
+    return WEDDING_DATE.startOf("day").diff(today, "day")
+  }, [now])
 
   return (
-    <LazyDiv className="card calendar">
-      <h2 className="english">The Wedding Day</h2>
-      <div className="break" />
-      {WEDDING_DATE.format(WEDDING_DATE_FORMAT)}
-      <div className="calendar-wrapper">
-        <div className="head holiday">
-          <span>Su</span>
-        </div>
-        <div className="head">
-          <span>Mo</span>
-        </div>
-        <div className="head">
-          <span>Tu</span>
-        </div>
-        <div className="head">
-          <span>We</span>
-        </div>
-        <div className="head">
-          <span>Th</span>
-        </div>
-        <div className="head">
-          <span>Fr</span>
-        </div>
-        <div className="head">
-          <span>Sa</span>
-        </div>
+    <LazyDiv className="section calendar">
+      <SectionTitle script="Our Day" />
+      <div className="date-line">
+        {WEDDING_DATE.format(WEDDING_DATE_FORMAT)}
+      </div>
+      <div className="month">{WEDDING_DATE.format("M월")}</div>
+
+      <div className="calendar-grid">
+        {WEEK.map((d, i) => (
+          <div key={"h" + i} className={"head" + (i === 0 ? " holiday" : "")}>
+            {d}
+          </div>
+        ))}
         {Array.from({ length: firstDayOfWeek }).map((_, i) => (
-          <div key={i} />
+          <div key={"e" + i} />
         ))}
         {Array.from({ length: daysInMonth }).map((_, i) => {
           const date = i + 1
-
-          const classes = []
-
           const isSunday = (i + firstDayOfWeek) % 7 === 0
-
-          if (isSunday || HOLIDAYS.includes(date)) {
-            classes.push("holiday")
-          }
-
-          const isWeddingDate = date === WEDDING_DATE.date()
-
-          if (isWeddingDate) {
-            classes.push("wedding-date")
-          }
-
+          const isWedding = date === WEDDING_DATE.date()
+          const cls = [
+            isSunday || (HOLIDAYS as number[]).includes(date) ? "holiday" : "",
+            isWedding ? "wedding-date" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")
           return (
-            <div
-              key={i}
-              className={classes.length ? classes.join(" ") : undefined}
-            >
+            <div key={i} className={cls || undefined}>
+              {isWedding && (
+                <svg className="heart" viewBox="0 0 1 1" aria-hidden="true">
+                  <path d="M0.5,0.22 C0.44,0.1 0.34,0.06 0.25,0.06 C0.12,0.06 0.04,0.17 0.04,0.31 C0.04,0.55 0.27,0.72 0.5,0.94 C0.73,0.72 0.96,0.55 0.96,0.31 C0.96,0.17 0.88,0.06 0.75,0.06 C0.66,0.06 0.56,0.1 0.5,0.22 Z" />
+                </svg>
+              )}
               <span>{date}</span>
-              {isWeddingDate && <div className="heart" />}
             </div>
           )
         })}
       </div>
-      <div className="countdown-wrapper">
-        <div className="countdown">
-          <div className="unit">DAY</div>
-          <div />
-          <div className="unit">HOUR</div>
-          <div />
-          <div className="unit">MIN</div>
-          <div />
-          <div className="unit">SEC</div>
-          <div className="count">{diffs.days}</div>
-          <span>:</span>
-          <div className="count">{diffs.hours}</div>
-          <span>:</span>
-          <div className="count">{diffs.minutes}</div>
-          <span>:</span>
-          <div className="count">{diffs.seconds}</div>
-        </div>
-        <div className="message">
-          {GROOM_FIRSTNAME} & {BRIDE_FIRSTNAME}의 결혼식이{" "}
-          {dayDiff > 0 ? (
-            <>
-              <span className="d-day">{dayDiff}</span>일 남았습니다.
-            </>
-          ) : dayDiff === 0 ? (
-            <>오늘입니다.</>
-          ) : (
-            <>
-              <span className="d-day">{-dayDiff}</span>일 지났습니다.
-            </>
-          )}
-        </div>
+
+      <div className="d-day-message">
+        {GROOM_FIRSTNAME} <span className="heart-char">♥</span>{" "}
+        {BRIDE_FIRSTNAME}의 결혼식이{" "}
+        {dayDiff > 0 ? (
+          <>
+            <span className="d-day">{dayDiff}</span>일 남았습니다.
+          </>
+        ) : dayDiff === 0 ? (
+          <>오늘입니다.</>
+        ) : (
+          <>
+            <span className="d-day">{-dayDiff}</span>일 지났습니다.
+          </>
+        )}
       </div>
     </LazyDiv>
   )

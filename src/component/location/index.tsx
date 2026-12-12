@@ -3,20 +3,21 @@ import CarIcon from "../../icons/car-icon.svg?react"
 import BusIcon from "../../icons/bus-icon.svg?react"
 import { LazyDiv } from "../lazyDiv"
 import { LOCATION, LOCATION_ADDRESS, VENUE_CONFIRMED } from "../../const"
+import { SectionTitle } from "../sectionTitle"
 
 export const Location = () => {
   return (
-    <>
-      <LazyDiv className="card location">
-        <h2 className="english">Location</h2>
+    <LazyDiv className="section location">
+      <div>
+        <SectionTitle eyebrow="Location" title="오시는 길" />
         <div className="addr">
           {LOCATION}
           <div className="detail">{LOCATION_ADDRESS}</div>
         </div>
         <Map />
-      </LazyDiv>
+      </div>
       {VENUE_CONFIRMED ? (
-        <LazyDiv className="card location">
+        <div className="transport">
           <div className="location-info">
             <div className="transportation-icon-wrapper">
               <BusIcon className="transportation-icon" />
@@ -33,14 +34,12 @@ export const Location = () => {
             <div />
             <div className="content">추후 안내 예정</div>
           </div>
-        </LazyDiv>
+        </div>
       ) : (
-        <LazyDiv className="card location">
-          <div className="venue-pending">
-            장소가 확정되면 교통편을 안내드리겠습니다.
-          </div>
-        </LazyDiv>
+        <div className="venue-pending">
+          장소가 확정되면 교통편을 안내드리겠습니다.
+        </div>
       )}
-    </>
+    </LazyDiv>
   )
 }

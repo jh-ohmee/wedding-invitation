@@ -7,25 +7,41 @@ import {
 } from "../../const"
 import { COVER_IMAGE } from "../../images"
 import { LazyDiv } from "../lazyDiv"
+import { Candles, HeartPhoto, RibbonArch } from "../ornament"
+
+const spaced = (name: string) => name.split("").join(" ")
 
 export const Cover = () => {
   return (
-    <LazyDiv className="card cover">
-      <div className="cover-top">
-        <div className="ornament-line" />
-        <div className="wedding-label">Wedding Invitation</div>
-        <div className="ornament-line" />
+    <LazyDiv className="section cover">
+      <div className="cover-head">
+        <RibbonArch />
+        <h1 className="cover-title">
+          We are getting
+          <br />
+          Married
+        </h1>
+        <div className="couple">
+          <div className="person">
+            <span className="role">groom</span>
+            <span className="name">{spaced(GROOM_FULLNAME)}</span>
+          </div>
+          <div className="divider" />
+          <div className="person">
+            <span className="role">bride</span>
+            <span className="name">{spaced(BRIDE_FULLNAME)}</span>
+          </div>
+        </div>
       </div>
-      <div className="image-wrapper">
-        <img src={COVER_IMAGE} alt="wedding" />
+
+      <HeartPhoto src={COVER_IMAGE} alt="wedding" />
+
+      <div className="cover-info">
+        <div>{LOCATION}</div>
+        <div>{WEDDING_DATE.format(WEDDING_DATE_FORMAT)}</div>
       </div>
-      <div className="couple-names">
-        {GROOM_FULLNAME} <span className="ampersand">&amp;</span> {BRIDE_FULLNAME}
-      </div>
-      <div className="wedding-info">
-        <div className="info">{WEDDING_DATE.format(WEDDING_DATE_FORMAT)}</div>
-        <div className="info">{LOCATION}</div>
-      </div>
+
+      <Candles className="cover-candles" />
     </LazyDiv>
   )
 }

@@ -16,7 +16,7 @@ const baseUrl = import.meta.env.BASE_URL
 export const ShareButton = () => {
   const kakao = useKakao()
   return (
-    <LazyDiv className="footer share-button">
+    <LazyDiv className="section share-button">
       <button
         className="ktalk-share"
         onClick={() => {
@@ -71,8 +71,26 @@ export const ShareButton = () => {
           })
         }}
       >
-        <img src={ktalkIcon} alt="ktalk-icon" /> 카카오톡으로 공유하기
+        <img src={ktalkIcon} alt="" /> 카카오톡으로 공유하기
       </button>
+      <button
+        className="link-copy"
+        onClick={async () => {
+          const url =
+            window.location.protocol + "//" + window.location.host + baseUrl
+          try {
+            await navigator.clipboard.writeText(url)
+            alert("청첩장 주소가 복사되었습니다.")
+          } catch {
+            alert("복사에 실패했습니다.")
+          }
+        }}
+      >
+        청첩장 주소 복사하기
+      </button>
+      <div className="thanks">
+        {GROOM_FULLNAME} <span>♥</span> {BRIDE_FULLNAME}
+      </div>
     </LazyDiv>
   )
 }

@@ -4,6 +4,7 @@ import { LazyDiv } from "../lazyDiv"
 import { Button } from "../button"
 import { useModal } from "../modal"
 import { GALLERY_IMAGES } from "../../images"
+import { SectionTitle } from "../sectionTitle"
 
 const CAROUSEL_ITEMS = GALLERY_IMAGES.map((item, idx) => (
   <div className="carousel-item" key={idx}>
@@ -277,8 +278,8 @@ export const Gallery = () => {
   }, [status])
 
   return (
-    <LazyDiv className="card gallery">
-      <h2 className="english">Gallery</h2>
+    <LazyDiv className="section gallery">
+      <SectionTitle script="Gallery" />
       <div className="carousel-wrapper">
         <div
           className="carousel"
@@ -342,14 +343,24 @@ export const Gallery = () => {
             </div>
           </div>
         </div>
-        <div className="carousel-indicator">
-          {CAROUSEL_ITEMS.map((_, idx) => (
+        <div className="thumb-strip">
+          {GALLERY_IMAGES.map((image, idx) => (
             <button
               key={idx}
-              className={`indicator${idx === slide ? " active" : ""}`}
+              className={`thumb${idx === slide ? " active" : ""}`}
               onClick={() =>
                 onIndicatorClick(statusRef.current, slideRef.current, idx)
               }
+            >
+              <img src={image} alt={`${idx + 1}번째 사진`} draggable={false} />
+            </button>
+          ))}
+        </div>
+        <div className="carousel-indicator">
+          {CAROUSEL_ITEMS.map((_, idx) => (
+            <span
+              key={idx}
+              className={`indicator${idx === slide ? " active" : ""}`}
             />
           ))}
         </div>
@@ -358,6 +369,7 @@ export const Gallery = () => {
       <div className="break" />
 
       <Button
+        className="view-all"
         onClick={() =>
           openModal({
             className: "all-photo-modal",
@@ -387,18 +399,14 @@ export const Gallery = () => {
               </>
             ),
             footer: (
-              <Button
-                buttonStyle="style2"
-                className="bg-light-grey-color text-dark-color"
-                onClick={closeModal}
-              >
+              <Button buttonStyle="style1" onClick={closeModal}>
                 닫기
               </Button>
             ),
           })
         }
       >
-        사진 전체보기
+        사진 전체보기 ›
       </Button>
     </LazyDiv>
   )

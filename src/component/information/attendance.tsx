@@ -13,6 +13,8 @@ import HeartIcon from "../../icons/heart-icon.svg?react"
 import CalendarIcon from "../../icons/calendar-icon.svg?react"
 import MarkerIcon from "../../icons/marker-icon.svg?react"
 import { SERVER_URL } from "../../env"
+import { LazyDiv } from "../lazyDiv"
+import { SectionTitle } from "../sectionTitle"
 
 const RULES = {
   name: {
@@ -88,25 +90,24 @@ export const AttendanceInfo = () => {
   if (!SERVER_URL || WEDDING_DATE.isBefore(now.current)) return null
 
   return (
-    <div className="info-card">
-      <div className="label">참석 의사 전달</div>
-      <div className="content">
-        신랑, 신부에게 참석의사를
+    <LazyDiv className="section information rsvp">
+      <SectionTitle eyebrow="RSVP" title="참석 정보" />
+      <p className="message">
+        참석의 부담은 가지지 말아주시고,
         <br />
-        미리 전달할 수 있어요.
-      </div>
-
-      <div className="break" />
-
+        정성껏 준비하기 위해 여쭙는 것이니
+        <br />
+        참석 정보를 알려주시면 감사하겠습니다.
+      </p>
       <Button
-        style={{ width: "100%" }}
+        className="wide-button"
         onClick={() => {
           openModal(attendanceModalInfo)
         }}
       >
-        참석 의사 전달하기
+        참석 정보 전달하기
       </Button>
-    </div>
+    </LazyDiv>
   )
 }
 

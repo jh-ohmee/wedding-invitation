@@ -1,39 +1,33 @@
 button.button {
-  font-family: inherit;
-  background: none;
+  font-family: var(--font-ko);
   position: relative;
   z-index: 3;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
   transition: opacity 0.2s ease, background-color 0.2s ease;
-  border-radius: 2px;
+  border-radius: 4px;
+  padding: 0.75rem 1.4rem;
 
   &:active {
     opacity: 0.7;
   }
 
+  // white box with a hairline border (default)
   &.button-style-1 {
-    background-color: var(--white-color);
-    border: solid 0.05rem var(--alt-color);
-    color: var(--alt-color);
-    border-radius: 2px;
-    padding: 0.5rem 1rem;
-
-    &:hover {
-      background-color: var(--theme-bg-color);
-      border-color: var(--theme-color);
-    }
+    background-color: var(--paper);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(120, 80, 86, 0.06);
   }
 
+  // dark plum bar used for primary actions
   &.button-style-2 {
-    background-color: var(--alt-color);
-    color: var(--white-color);
+    background-color: #4a3a3d;
+    color: #fff;
     border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 2px;
+  }
 
-    &:hover {
-      background-color: var(--accent-green-dark);
-    }
+  &.wide-button {
+    width: 100%;
   }
 }

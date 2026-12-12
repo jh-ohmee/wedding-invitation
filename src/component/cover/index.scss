@@ -1,83 +1,69 @@
-.cover {
-  .cover-top {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-top: 2rem;
-    margin-bottom: 1.5rem;
+.section.cover {
+  padding: 1.2rem 0.8rem 3.4rem;
 
-    .ornament-line {
-      width: 4rem;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-    }
-
-    .wedding-label {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-weight: 300;
-      font-size: 1rem;
-      color: var(--accent-gold);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-    }
-  }
-
-  .image-wrapper {
-    width: 100%;
-    height: 28rem;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+  .cover-head {
     position: relative;
-    border: none;
+    margin: 0 auto;
+    width: 100%;
 
-    &::before {
-      content: '';
+    .cover-title {
       position: absolute;
-      inset: -4px;
-      border: 1px solid var(--accent-green-light);
-      border-radius: 2px;
-      opacity: 0.4;
-      z-index: 1;
-      pointer-events: none;
+      top: 44%;
+      left: 0;
+      right: 0;
+      margin: 0;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      color: var(--ink);
     }
 
-    img {
-      width: 100%;
-      height: auto;
-      border-radius: 2px;
+    .couple {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+
+      .person {
+        width: 7.6rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        .role {
+          font-family: var(--font-script);
+          font-size: 1rem;
+          line-height: 1;
+          color: var(--ink-soft);
+        }
+        .name {
+          font-size: 1.05rem;
+          letter-spacing: 0.06em;
+        }
+      }
+      .divider {
+        width: 1px;
+        background: var(--ink-line);
+        opacity: 0.45;
+      }
     }
   }
 
-  .couple-names {
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.8rem;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-
-    .ampersand {
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-weight: 300;
-      color: var(--accent-gold);
-      font-size: 2rem;
-      margin: 0 0.5rem;
-      display: inline-block;
-      transform: translateY(0.1rem);
-      opacity: 0.9;
-    }
+  .heart-photo {
+    margin-top: 4.2rem;
   }
 
-  .wedding-info {
-    margin-bottom: 1.5rem;
+  .cover-info {
+    margin-top: 2.2rem;
+    font-size: 1.02rem;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
 
-    .info {
-      margin-bottom: 0.3rem;
-      opacity: 0.7;
-      font-size: 0.9rem;
-    }
+  .cover-candles {
+    margin-top: 1.8rem;
   }
 }

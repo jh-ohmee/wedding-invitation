@@ -1,9 +1,12 @@
-.location {
+.section.location {
   .addr {
-    line-height: 2;
-    margin-bottom: 1rem;
+    line-height: 1.9;
+    margin-bottom: 1.6rem;
+    font-weight: 700;
     .detail {
-      opacity: 0.6;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
     }
   }
 
@@ -65,13 +68,20 @@
     }
   }
 
+  .map-wrapper {
+    border: 1px solid var(--hairline);
+    background: var(--alt-bg-color);
+  }
+
   .navigation {
     display: flex;
-    padding: 0.7rem;
-    background-color: var(--alt-bg-color);
+    padding: 0.8rem 0.4rem;
+    background-color: var(--paper);
+    border: 1px solid var(--hairline);
+    border-top: none;
     > button {
       flex: 1.5;
-      border-right: 1px solid var(--dark-grey-color);
+      border-right: 1px solid var(--hairline);
       position: relative;
       z-index: 3;
       font-size: 0.9rem;
@@ -124,14 +134,17 @@
     }
   }
 
+  .transport {
+    margin-top: 2rem;
+  }
+
   .venue-pending {
-    padding: 2.5rem 1.5rem;
-    font-size: 0.95rem;
-    color: var(--alt-color);
+    margin-top: 2rem;
+    padding: 1.4rem 1rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
     line-height: 2;
-    text-align: center;
-    border: 1px dashed var(--dark-grey-color);
-    border-radius: 2px;
-    margin: 1rem;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
   }
 }

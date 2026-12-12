@@ -1,3 +1,5 @@
+@use "./component/ornament";
+@use "./component/sectionTitle";
 @use "./component/cover";
 @use "./component/invitation";
 @use "./component/button";
@@ -10,26 +12,46 @@
 @use "./component/modal";
 @use "./component/shareButton";
 
+/*
+ * Palette: blush paper + dusty-rose accents + warm ink line art.
+ * Change --ribbon / --ribbon-deep to recolour the ribbon (e.g. butter #F3D9A4,
+ * sage #C9D8B6, sky #C8DAEA) without touching anything else.
+ */
 :root {
-  --theme-color: #7D8E6E;
-  --theme-bg-color: #F5F1EB;
-  --alt-color: #A67C52;
-  --alt-bg-color: #EDE8E0;
-  --dark-color: #3D3929;
-  --dark-grey-color: #C4BDB2;
-  --light-grey-color: #E5DFD5;
-  --light-color: #FDFCFA;
-  --white-color: #ffffff;
-  --red-color: #C85A4A;
-  --accent-gold: #C9A96E;
-  --accent-green-light: #B5C4A8;
-  --accent-green-dark: #5C6B4F;
+  --paper-bg: #fbf5f5;
+  --paper: #ffffff;
+  --ink: #3e3436;
+  --ink-soft: #7a6d6f;
+  --ink-line: #5b4a4d;
+  --accent: #d099a1;
+  --accent-deep: #b97a84;
+  --ribbon: #efc6cc;
+  --ribbon-deep: #e3a9b2;
+  --flame: #f6e3c4;
+  --hairline: #e9dcdd;
 
-  font-family: "Noto Serif KR", serif;
-  font-size: 18px;
-  line-height: 1.7;
-  @media (max-width: 500px) {
-    font-size: 3.6vw;
+  /* legacy names used by modal / guestbook / attendance styles */
+  --theme-color: var(--accent-deep);
+  --theme-bg-color: var(--paper-bg);
+  --alt-color: var(--accent);
+  --alt-bg-color: #f6ecec;
+  --dark-color: var(--ink);
+  --dark-grey-color: #d9c9cb;
+  --light-grey-color: #efe3e4;
+  --light-color: #fffdfd;
+  --white-color: #ffffff;
+  --red-color: #c9727f;
+
+  --font-ko: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "Gowun Batang", serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-caps: "Bona Nova SC", serif;
+
+  font-family: var(--font-ko);
+  font-size: 16px;
+  line-height: 1.75;
+  @media (max-width: 440px) {
+    font-size: 3.7vw;
   }
 }
 
@@ -39,53 +61,24 @@
   }
 }
 
-$colors: (
-  theme-color: var(--theme-color),
-  theme-bg-color: var(--theme-bg-color),
-  alt-color: var(--alt-color),
-  alt-bg-color: var(--alt-bg-color),
-  dark-color: var(--dark-color),
-  dark-grey-color: var(--dark-grey-color),
-  light-grey-color: var(--light-grey-color),
-  light-color: var(--light-color),
-  white-color: var(--white-color),
-  red-color: var(--red-color),
-  accent-gold: var(--accent-gold),
-  accent-green-light: var(--accent-green-light),
-  accent-green-dark: var(--accent-green-dark),
-);
-
-@each $name, $color in $colors {
-  .text-#{$name} {
-    color: $color !important;
-  }
-  .bg-#{$name} {
-    background-color: $color !important;
-  }
-  .border-#{$name} {
-    border-color: $color !important;
-  }
-}
-
 @keyframes lazy-fade-in {
   from {
     opacity: 0;
-    z-index: 3;
-    transform: translateY(1.5rem);
+    transform: translateY(1.2rem);
   }
   to {
     opacity: 1;
-    z-index: 3;
     transform: translateY(0);
   }
 }
 
 button {
-  font-family: "Noto Serif KR", serif;
+  font-family: var(--font-ko);
   font-size: 1rem;
   border: none;
   background-color: transparent;
   padding: 0;
+  cursor: pointer;
 }
 
 body {
@@ -93,130 +86,66 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
   height: 100vh;
+  background-color: #f3eaea;
   &.modal-open {
     overflow-y: hidden;
   }
-
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 * {
   box-sizing: border-box;
-  color: var(--dark-color);
+  color: var(--ink);
   user-select: none;
 }
 
 .background {
-  background-color: var(--theme-bg-color);
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(181, 196, 168, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(201, 169, 110, 0.05) 0%, transparent 50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   min-height: 100vh;
-  min-width: 100vw;
+  display: flex;
+  justify-content: center;
 
-  .card-view {
-    width: 980px;
+  .paper {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--paper-bg);
     text-align: center;
+    box-shadow: 0 0 2rem rgba(120, 80, 86, 0.08);
+    overflow: hidden;
+  }
 
-    @media (max-width: 980px) {
-      width: 500px;
+  .section {
+    position: relative;
+    z-index: 3;
+    padding: 4.2rem 1.6rem;
+
+    opacity: 0;
+    &.lazy-active {
+      animation: lazy-fade-in 1.6s ease both;
+      opacity: 1;
+    }
+    @media print {
+      opacity: 1;
+      animation: none !important;
     }
 
-    @media (max-width: 500px) {
-      width: 100vw;
+    p {
+      margin: 0;
     }
-
-    .card-group {
-      position: relative;
-      @media (width > 980px) {
-        display: flex;
-        flex-direction: row;
-        box-shadow: 0 0 10px 0 rgba(61, 57, 41, 0.08);
-        margin: 10px;
-        background-color: var(--light-color);
-
-        opacity: 0;
-        &.lazy-active {
-          animation-name: lazy-fade-in;
-          animation-duration: 2s;
-          opacity: 1;
-        }
-
-        @media print {
-          opacity: 1;
-          animation-name: inherit !important;
-          animation-duration: inherit !important;
-        }
-      }
-
-      .card {
-        background-color: var(--light-color);
-        padding: 1.5rem 1.2rem;
-        border: 1px solid var(--light-grey-color);
-        border-radius: 2px;
-        width: 50%;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        position: relative;
-
-        @media (max-width: 980px) {
-          box-shadow: 0 0 0.5rem 0 rgba(61, 57, 41, 0.08);
-          margin: 0.5rem;
-          width: inherit;
-
-          opacity: 0;
-          &.lazy-active {
-            animation-name: lazy-fade-in;
-            animation-duration: 2s;
-            opacity: 1;
-          }
-
-          @media print {
-            opacity: 1;
-            animation-name: inherit !important;
-            animation-duration: inherit !important;
-          }
-        }
-      }
-    }
-
-    .footer {
-      position: relative;
-      background-color: var(--light-color);
-      box-shadow: 0 0 0.5rem 0 rgba(61, 57, 41, 0.06);
-      margin: 0.5rem;
-      padding: 1rem;
-      opacity: 0;
-      &.lazy-active {
-        animation-name: lazy-fade-in;
-        animation-duration: 2s;
-        opacity: 1;
-      }
-
-      @media print {
-        opacity: 1;
-        animation-name: inherit !important;
-        animation-duration: inherit !important;
-      }
+    .message {
+      font-size: 0.92rem;
+      line-height: 2;
+      color: var(--ink-soft);
+      margin-bottom: 1.8rem;
     }
   }
-}
 
-h2 {
-  font-size: 1.5rem;
-  color: var(--theme-color);
-  font-weight: normal;
-  &.english {
-    font-family: "Cormorant Garamond", serif;
-    font-style: italic;
-    font-weight: 300;
-    letter-spacing: 0.2em;
+  // white "card" sections alternate with blush ones, like printed inserts
+  .section.calendar,
+  .section.location,
+  .section.account {
+    background-color: var(--paper);
   }
 }
 

@@ -1,89 +1,77 @@
-.calendar {
-  .calendar-wrapper {
+.section.calendar {
+  .section-title {
+    margin-bottom: 1.2rem;
+  }
+  .date-line {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .month {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    margin: 1.4rem 0 1rem;
+  }
+
+  .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    margin: 1rem;
-    border: 1px solid var(--light-grey-color);
+    row-gap: 0.35rem;
+    margin: 0 0.4rem;
+    font-family: var(--font-serif);
 
     > div {
-      aspect-ratio: 1;
+      position: relative;
+      aspect-ratio: 1.15;
       display: flex;
       justify-content: center;
       align-items: center;
+      font-size: 0.95rem;
 
       &.head {
         aspect-ratio: auto;
-        background-color: var(--light-grey-color);
+        font-family: var(--font-caps);
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        padding-bottom: 0.6rem;
+      }
+      &.holiday,
+      &.holiday > span {
+        color: var(--red-color);
       }
 
-      &.holiday {
-        > span {
-          color: var(--red-color);
-        }
+      > span {
+        position: relative;
+        z-index: 1;
       }
 
       &.wedding-date {
-        position: relative;
-
         > span {
-          z-index: 1;
-          color: var(--white-color);
+          color: var(--ink);
+          font-weight: 700;
         }
-
-        > div.heart {
-          width: 70%;
-          height: 70%;
-          background: linear-gradient(135deg, var(--theme-color), var(--accent-green-dark));
-          top: 15%;
-          left: 15%;
+        .heart {
           position: absolute;
-          border-radius: 50%;
-          transform: none;
-          z-index: 0;
-          opacity: 1;
-          box-shadow: 0 0 0 3px rgba(125, 142, 110, 0.2);
-          &::before {
-            display: none;
-          }
-          &::after {
-            display: none;
+          width: 2.3rem;
+          height: 2.3rem;
+          path {
+            fill: var(--ribbon);
+            stroke: var(--accent-deep);
+            stroke-width: 0.035;
           }
         }
       }
     }
   }
 
-  .countdown-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .countdown {
-      display: grid;
-      width: 15rem;
-      grid-template-columns: 1fr 1rem 1fr 1rem 1fr 1rem 1fr;
-      align-items: center;
-      * {
-        margin: 0 0.1rem;
-      }
-      .count {
-        opacity: 0.8;
-        font-weight: bold;
-        font-size: 1.2rem;
-      }
-      .unit {
-        font-weight: bold;
-        font-size: 0.6rem;
-        opacity: 0.5;
-      }
+  .d-day-message {
+    margin-top: 2.4rem;
+    font-size: 0.95rem;
+    .heart-char {
+      color: var(--accent);
     }
-
-    .message {
-      margin-top: 2rem;
-      margin-bottom: 1.5rem;
-      .d-day {
-        color: var(--theme-color);
-      }
+    .d-day {
+      color: var(--accent-deep);
+      font-weight: 700;
     }
   }
 }
